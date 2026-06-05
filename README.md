@@ -6,9 +6,9 @@ Repositori ini memuat *source code* untuk **Dashboard Finansial UMKM**, sebuah p
 
 Proyek ini berfokus pada tahapan *Data Science* yang mencakup *Data Wrangling*, *Exploratory Data Analysis* (EDA), serta analisis fitur linguistik (NLP) guna memastikan *dataset* transaksi keuangan UMKM siap diumpankan ke dalam model kecerdasan buatan (*Multi-Task Deep Learning*).
 
-## 🔗 Live Demo
-Aplikasi telah di-*deploy* secara publik dan dapat diakses melalui tautan berikut:
-**[Buka Dashboard UMKM AI](https://umkm-fintech-eda.streamlit.app/)**
+## 🔗 Tautan Penting
+* **Live Demo Dashboard:** [umkm-fintech-eda.streamlit.app](https://umkm-fintech-eda.streamlit.app/)
+* **Laporan Teknis Data Science (PDF):** [Baca Laporan Lengkap di sini](https://drive.google.com/file/d/1LUwBlPBIQV3zag9yLetIPtYCAXBHKVU4/view?usp=sharing)
 
 ---
 
