@@ -91,7 +91,7 @@ if menu == "Ringkasan Eksekutif":
     """)
 
 # ==========================================
-# 5. HALAMAN 2: ANALISIS KEUANGAN (EDA) - INTEGRASI POIN 3
+# 5. HALAMAN 2: ANALISIS KEUANGAN (EDA) 
 # ==========================================
 elif menu == "Analisis Keuangan (EDA)":
     st.title("Analisis Deskriptif Keuangan")
@@ -101,7 +101,6 @@ elif menu == "Analisis Keuangan (EDA)":
     tab1, tab2 = st.tabs(["Distribusi Kelas & Kategori", "Matriks Korelasi Multi-Task"])
     
     with tab1:
-        # Visualisasi Utama Finansial
         col1, col2 = st.columns(2)
         
         with col1:
@@ -111,9 +110,10 @@ elif menu == "Analisis Keuangan (EDA)":
             ax.set_title("Proporsi Pemasukan vs Pengeluaran")
             st.pyplot(fig)
             
-            # Integrasi Analisis Eksplanatori Poin 1
             st.markdown("""
-            **1. Proporsi dan Keseimbangan Jenis Transaksi**
+            ❓ **Pertanyaan Bisnis 2:** Bagaimana proporsi dan distribusi antara transaksi Pemasukan dan Pengeluaran secara keseluruhan pada operasional UMKM?
+
+            💡 **Insight & Analisis:**
             * Frekuensi aktivitas operasional UMKM didominasi oleh transaksi Pengeluaran sebanyak 1.533 data (57,33%), sedangkan transaksi Pemasukan tercatat sebanyak 1.141 data (42,67%).
             * Distribusi kelas dengan rasio mendekati 57% : 43% ini mengonfirmasi bahwa dataset berada dalam kondisi seimbang (*balanced*). Rekan AI Engineer dapat langsung melakukan proses pelatihan model tanpa perlu mengimplementasikan teknik penanganan ketidakseimbangan data (*handling imbalanced data*) seperti SMOTE, karena risiko bias prediksi terhadap salah satu jenis transaksi sangat minim.
             """)
@@ -126,9 +126,10 @@ elif menu == "Analisis Keuangan (EDA)":
             ax.set_title("Total Nominal (Rupiah)")
             st.pyplot(fig)
             
-            # Integrasi Analisis Eksplanatori Poin 2
             st.markdown("""
-            **2. Akumulasi Nominal dan Aliran Dana per Kategori**
+            ❓ **Pertanyaan Bisnis 3:** Kategori transaksi manakah yang memakan porsi anggaran atau menghasilkan pemasukan paling besar?
+
+            💡 **Insight & Analisis:**
             * Aktivitas perputaran dana terbesar dikuasai secara mutlak oleh kategori *Penjualan* pada sektor pemasukan, dengan akumulasi nominal tertinggi mencapai lebih dari 2 Miliar Rupiah (> 2.0e9). Sementara itu, pada sektor pengeluaran, aliran dana terbesar berturut-turut terserap untuk pos *Gaji Karyawan* (mendekati 0,75e9), *Pinjaman & Cicilan*, serta *Pembelian Bahan Baku*.
             * Pengetahuan mengenai rentang nilai nominal ini krusial untuk mengonfirmasi fungsi fitur `amount_absolute`. Bagi pemilik usaha, visualisasi agregasi nominal ini memberikan peringatan instan mengenai tiga pos pengeluaran terbesar yang paling menguras likuiditas mereka, sehingga keputusan efisiensi anggaran dapat diambil secara tepat sasaran.
             """)
@@ -142,15 +143,16 @@ elif menu == "Analisis Keuangan (EDA)":
         sns.heatmap(cross_tab, annot=True, fmt="d", cmap="Blues", cbar=True, ax=ax)
         st.pyplot(fig)
         
-        # Integrasi Analisis Eksplanatori Poin 5
         st.markdown("""
-        **5. Konsistensi Pemetaan Target Ganda (Multi-Task Target Consistency)**
+        ❓ **Pertanyaan Bisnis 1:** Apakah sistem memiliki akurasi yang cukup tinggi untuk mengklasifikasikan Jenis Transaksi dan Kategori secara bersamaan dari satu deskripsi teks?
+
+        💡 **Insight & Analisis (Konsistensi Pemetaan Target):**
         * Matriks hubungan silang (*crosstabulation heatmap*) membuktikan integritas penabelan data yang sempurna tanpa *error*. Kategori *Penjualan* (697 data) dan *Pendapatan Lain-lain* (444 data) murni terpetakan pada jenis *Pemasukan*. Di sisi lain, enam kategori lainnya (*Biaya Operasional*: 239, *Gaji Karyawan*: 276, *Pajak & Administrasi*: 239, *Pemasaran & Promosi*: 241, *Pembelian Bahan Baku*: 266, dan *Pinjaman & Cicilan*: 272) secara mutlak terkunci pada jenis *Pengeluaran*.
-        * Korelasi silang yang tegas dengan tingkat kesalahan nol persen (*zero label mismatch*) ini membuktikan bahwa tidak ada kebocoran data (*data leakage*) pada level target. Sinyal fitur yang sangat jernih ini memberikan garansi awal bahwa arsitektur *Multi-Task Learning* akan mampu melakukan proses konvergensi bobot secara optimal untuk mengklasifikasikan Jenis Transaksi (*Output Head 1*) sekaligus Kategori Keuangan (*Output Head 2*) secara simultan dari satu baris input teks deskripsi.
+        * Korelasi silang yang tegas dengan tingkat kesalahan nol persen (*zero label mismatch*) ini membuktikan bahwa tidak ada kebocoran data (*data leakage*) pada level target. Sinyal fitur yang sangat jernih ini memberikan garansi awal bahwa arsitektur *Multi-Task Learning* akan mampu melakukan proses konvergensi bobot secara optimal untuk mengklasifikasikan Jenis Transaksi (*Output Head 1*) sekaligus Kategori Keuangan (*Output Head 2*) secara simultan.
         """)
 
 # ==========================================
-# 6. HALAMAN 3: ANALISIS FITUR TEKS (NLP) - INTEGRASI POIN 3
+# 6. HALAMAN 3: ANALISIS FITUR TEKS (NLP) 
 # ==========================================
 elif menu == "Analisis Fitur Teks (NLP)":
     st.title("Eksplorasi Fitur Deskripsi Teks")
@@ -169,11 +171,12 @@ elif menu == "Analisis Fitur Teks (NLP)":
         axes[1].set_title('Distribusi Jumlah Kata')
         st.pyplot(fig)
         
-        # Integrasi Analisis Eksplanatori Poin 3
         st.markdown("""
-        **3. Karakteristik Deskripsi Teks**
+        ❓ **Pertanyaan Bisnis 4:** Bagaimana distribusi panjang teks (jumlah kata dan karakter) yang biasa diketik oleh UMKM saat mencatat transaksi?
+
+        💡 **Insight & Analisis:**
         * Berdasarkan statistik deskriptif terhadap panjang kata (*token length*), rata-rata pencatatan transaksi yang diketik oleh pengguna adalah 5,36 kata. Rentang variasi pencatatan sangat pendek, dengan jumlah kata minimum sebanyak 2 kata dan maksimum hanya mencapai 9 kata.
-        * Angka statistik ini memberikan landasan ilmiah yang valid bagi penentuan parameter pemodelan. Nilai Persentil ke-95 menunjukkan angka 8,0 kata, yang berarti 95% dari total data deskripsi transaksi diselesaikan dalam 8 kata atau kurang. Oleh karena itu, pengaturan batas maksimal urutan teks (`MAX_LEN`) sangat direkomendasikan berada di angka 8 hingga 10. Batasan ini akan membuat model bekerja dengan sangat cepat, hemat memori server, dan efisien karena meminimalisir proses pengisian ruang kosong (*padding*) yang tidak perlu.
+        * Angka statistik ini memberikan landasan ilmiah yang valid bagi penentuan parameter pemodelan. Nilai Persentil ke-95 menunjukkan angka 8,0 kata, yang berarti 95% dari total data deskripsi transaksi diselesaikan dalam 8 kata atau kurang. Oleh karena itu, pengaturan batas maksimal urutan teks (`MAX_LEN`) sangat direkomendasikan berada di angka 8 hingga 10 untuk efisiensi memori komputasi.
         """)
         
     with col2:
@@ -188,11 +191,12 @@ elif menu == "Analisis Fitur Teks (NLP)":
         sns.barplot(data=top_words, x='Frekuensi', y='Kata', hue='Kata', palette="magma", ax=ax, legend=False)
         st.pyplot(fig)
         
-        # Integrasi Analisis Eksplanatori Poin 4 (Label nomor 5 di teks Anda)
         st.markdown("""
-        **4. Kerapatan Kata dan Keragaman Kosakata**
+        ❓ **Pertanyaan Bisnis 5:** Seberapa beragam variasi kata (*vocabulary*) dalam catatan transaksi UMKM, dan apakah data sintetik berhasil memperkaya pola kalimat model?
+
+        💡 **Insight & Analisis:**
         * Pola penulisan deskripsi didominasi oleh kata-kata fungsional dan transaksional yang khas dalam aktivitas ekonomi sehari-hari. Sepuluh kata dengan frekuensi kemunculan tertinggi meliputi kata *via, dari, ini, transfer, byr, toko, untuk, lunas, penerimaan,* dan *pembayaran*.
-        * Dominasi kata seperti *transfer, byr* (singkatan dari bayar), dan *lunas* mengindikasikan bahwa data sintetis yang dibentuk melalui augmentasi berhasil meniru variasi bahasa natural manusia. Keragaman kosakata ini memastikan model *Deep Learning* BiLSTM memiliki bahan pembelajaran pola kalimat yang kaya, sehingga tidak akan kaku atau mengalami kegagalan deteksi ketika menghadapi variasi singkatan atau tata bahasa kasual di dunia nyata.
+        * Dominasi kata seperti *transfer, byr* (singkatan dari bayar), dan *lunas* mengindikasikan bahwa data sintetis yang dibentuk melalui augmentasi berhasil meniru variasi bahasa natural manusia. Keragaman kosakata ini memastikan model *Deep Learning* BiLSTM memiliki bahan pembelajaran pola kalimat yang kaya, sehingga tidak akan kaku atau mengalami kegagalan deteksi ketika menghadapi variasi singkatan.
         """)
 
 # ==========================================
